@@ -2,7 +2,7 @@
 🌹 بوت خلود — بوت ديسكورد دلع خليجي
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 - سعودي + لبناني
-- كل الدلع باسم خلود (توقيعها بنفسها)
+- مخصص ليوزرين بس: kaaok_66167 و l59g
 - يتفاعل لما أحد يكتب "بات قيرلل"
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
@@ -24,8 +24,14 @@ intents.message_content = True
 bot = commands.Bot(command_prefix=PREFIX, intents=intents, help_command=None)
 
 # ════════════════════════════════════════════════════
+# 🔒 اليوزرات المسموح لها باستخدام البوت (الحصرية)
+# عدّل القائمة هذي لإضافة أو إزالة يوزرات
+# ════════════════════════════════════════════════════
+ALLOWED_USERS = {"kaaok_66167", "l59g"}
+
+
+# ════════════════════════════════════════════════════
 # بنك الدلع — سعودي (توقيع: خلود)
-# كل جملة فيها اسم "خلود" أو تنسب الكلام ليها
 # ════════════════════════════════════════════════════
 DALAA_SAUDI = [
     "خلود هنا يا قمر، وتقول لك وش تبي؟ 🥺💕",
@@ -236,7 +242,7 @@ DALAA_EMOJI = {
 }
 
 def get_random_dalaa():
-    """يختار نوع عشوائي + لهجة عشوائية ويرجع الرسالة + اسم النوع"""
+    """يختار نوع عشوائي + لهجة عشوائية ويرجع الرسالة النظيفة"""
     dalaa_type = random.choice(list(DALAA_TYPES.keys()))
     flag = random.choice(list(DALAA_TYPES[dalaa_type].keys()))
     message = random.choice(DALAA_TYPES[dalaa_type][flag])
@@ -253,6 +259,7 @@ async def on_ready():
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
     print(f"🌹 بوت {bot.user} شغّال!")
     print(f"💕 متصل بـ {len(bot.guilds)} سيرفر")
+    print(f"🔒 مخصص لـ: {', '.join(ALLOWED_USERS)}")
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
     await bot.change_presence(
         activity=discord.Activity(
@@ -269,17 +276,32 @@ async def on_message(message):
 
     content = message.content.lower()
 
+    # 🔒 فحص سريع: لو الشخص مو مسموح له، البوت يتجاهله بالكامل
+    is_allowed = message.author.name in ALLOWED_USERS
+
     # لما أحد يكتب "بات قيرلل" أو "يا بات" أو "بات"
-    if (
+    is_triggers = (
         "بات قيرلل" in content
         or "بات قيرل" in content
         or "بات قرل" in content
         or "يا بات" in content
         or content.strip() == "بات"
-    ):
+    )
+
+    if is_triggers:
+        # يقبل بس اليوزرات المسموحة
+        if not is_allowed:
+            return  # يتجاهل بصمت
         # دايم يرد بدلع عشوائي (نوع + لهجة)
         dalaa_msg = get_random_dalaa()
         await message.channel.send(f"{message.author.mention} {dalaa_msg}")
+        return
+
+    # 🔒 الأوامر كمان مخصوصة لليوزرات المسموحة
+    if message.content.startswith(PREFIX):
+        if not is_allowed:
+            return  # يتجاهل بصمت
+        await bot.process_commands(message)
         return
 
     # لازم نتأكد إن الأوامر تنشغل
@@ -362,7 +384,7 @@ async def help_command(ctx):
         value="• اكتب **بات قيرلل** في أي مكان وسيرد عليك بدلع عشوائي باسم خلود",
         inline=False
     )
-    embed.set_footer(text="بوت خلود 🌹 — دلع بنكهة خليجية")
+    embed.set_footer(text="بوت خلود 🌹 — مخصص لك 💕")
     await ctx.send(embed=embed)
 
 # ════════════════════════════════════════════════════
