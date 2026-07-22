@@ -9,7 +9,7 @@
 - 💕 غزل رومانسي (سعودي + لبناني)
 - 💎 مدح وثناء
 - 😏 كشري خفيف (أخلاقي)
-- 🤖 تفاعل تلقائي لما أحد يكتب "بوت قيرل" أو يذكر "خلود"
+- 🤖 يتفاعل تلقائياً لما أحد يكتب **"بات قيرلل"** — دلع عشوائي (نوع + لهجة)
 
 ## 📋 الأوامر
 
@@ -41,26 +41,33 @@
 3. اختار **Bot Permissions:** `Send Messages`, `Read Messages`, `Embed Links`
 4. انسخ الرابط وافتحه وادعُ البوت لسيرفرك
 
-### 3️⃣ الرفع على Railway
+### 3️⃣ الرفع على GitHub
 
-1. ارفع كل ملفات المشروع على **GitHub**:
-   - `bot.py`
-   - `requirements.txt`
-   - `Procfile`
-   - `runtime.txt`
-   - `.gitignore`
-   - ❌ **لا ترفع ملف `.env`** (الأمان!)
+ارفع كل الملفات على **GitHub** في repo جديد (ماعدا `.env`):
 
-2. ادخل على [Railway](https://railway.app/)
-3. اضغط **New Project → Deploy from GitHub**
-4. اختر الـ repository بتاع البوت
+```
+khulood-bot/
+├── bot.py              # الكود الرئيسي
+├── requirements.txt    # المكتبات
+├── Dockerfile          # إعدادات Docker لـ Railway
+├── railway.json        # إعدادات Railway
+├── .dockerignore       # ملفات يتجاهلها Docker
+├── .env.example        # مثال للمتغيرات
+├── .gitignore          # ملفات يتجاهلها Git
+└── README.md           # هذا الملف
+```
+
+### 4️⃣ الرفع على Railway
+
+1. ادخل على [Railway](https://railway.app/)
+2. اضغط **New Project → Deploy from GitHub**
+3. اختر الـ repository بتاع البوت
+4. Railway راح يكتشف `Dockerfile` ويبني البوت تلقائياً ✅
 5. بعد ما يفتح المشروع، روح لقسم **Variables** وحط:
    - `DISCORD_TOKEN` = التوكن اللي نسخته من Discord
    - `BOT_PREFIX` = `!` (أو الرمز اللي تبيه)
-6. روح لـ **Settings → Deploy**
-   - تأكد إن **Start Command** فاضي أو مكتوب: `python bot.py`
 
-### 4️⃣ تشغيل مستمر (مهم!)
+### 5️⃣ تشغيل مستمر (مهم!)
 
 عشان بوت الديسكورد ما يوقف، لازم تضيف **UptimeRobot** (مجاني):
 
@@ -97,9 +104,18 @@ python bot.py
 
 ## 🛠️ التقنيات المستخدمة
 
-- **Python 3.11**
+- **Python 3.12**
 - **discord.py 2.3+**
 - **python-dotenv** لإدارة المتغيرات
+- **Docker** للنشر على Railway
+
+## 🐳 ليش Dockerfile؟
+
+استخدمنا **Dockerfile** بدل الإعدادات التلقائية لأن:
+- ✅ يضمن نسخة Python صحيحة (3.12)
+- ✅ ما يعتمد على إعدادات Railway الداخلية
+- ✅ أسرع في البناء
+- ✅ أسهل في التصحيح
 
 ## 📁 هيكل المشروع
 
@@ -107,10 +123,11 @@ python bot.py
 khulood-bot/
 ├── bot.py              # الكود الرئيسي
 ├── requirements.txt    # المكتبات
-├── Procfile            # إعدادات Railway
-├── runtime.txt         # إصدار Python
+├── Dockerfile          # ← بدل runtime.txt و Procfile
+├── railway.json        # إعدادات Railway
+├── .dockerignore       # يتجاهله Docker
 ├── .env.example        # مثال للمتغيرات
-├── .gitignore          # ملفات يتجاهلها Git
+├── .gitignore          # يتجاهله Git
 └── README.md           # هذا الملف
 ```
 
