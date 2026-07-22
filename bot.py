@@ -332,8 +332,7 @@ async def khulood(ctx, *, message: str = None):
         all_dalaa = DALAA_SAUDI + DALAA_LEBANESE
         await ctx.send(f"🌹 خلود يا غالية: {random.choice(all_dalaa)}")
 
-@bot.command(name="مساعدة")
-@bot.command(name="help")
+@bot.command(name="مساعدة", aliases=["help"])
 async def help_command(ctx):
     """يعرض جميع الأوامر"""
     embed = discord.Embed(
